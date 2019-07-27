@@ -1,5 +1,5 @@
-## LayerManager
-各Layerを管理する。アプリケーション内にインスタンスが一つしか存在しないシングルトンを適用している。
+## class LayerManager
+各Layerを層状に管理する。上に配置されるほどLayer::drawで描画されたものは上に表示される。アプリケーション内にインスタンスが一つしか存在しないシングルトンを適用している。
 * LayerManager*inst() LayerManagerのインスタンスを取得する。
 * void mainLoop() Layerの整理整頓、更新、描画処理を行う。ゲームエンジン内で一定時間ごとに繰り返し呼び出されることを想定している。
 * void addLayer(Layer* you,Layer* layer, StackingMode sm) 指定された位置関係に基づきLayerの追加を行う。
@@ -14,8 +14,14 @@
 <br>another: 入れ替える後となる新しいLayer
 <br>youの位置にanotherを代入し、youを削除する。youの削除方法はrequireDeleteと同じ。
 
-## Layer
+## class Layer
 一つの層の画面として機能する。Cakee2によって動作するゲームやアプリケーションのシーンやポップアップは全てこれを継承する。
 * void update() その画面内における演算や処理を書く。
 * void draw() その画面内における描画を書く。
 * bool canUndersUpdate() 自身より下に配置されているLayerのupdateメソッドを呼び出すかどうか。
+
+## enum StackingMode
+LayerManager::addLayerにおいて新しく追加するLayerの位置や位置関係を表現する。
+* Top 最上
+* Above youのすぐ上
+* Bottom 底
